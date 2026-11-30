@@ -12,6 +12,6 @@ git push origin main
 echo.
 echo ========================================================
 echo   Changes pushed! GitHub Pages will update shortly at:
-echo   https://sai-shohan.github.io/finance-tracker/
+echo   https://gandharv-design.github.io/FINANCE-TRACKER/
 echo ========================================================
 pause

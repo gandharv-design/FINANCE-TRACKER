@@ -14,5 +14,5 @@ if (-not $status) {
     git commit -m $Message
     git push origin main
     Write-Host "`nDeployment pushed successfully!" -ForegroundColor Green
-    Write-Host "Live URL: https://sai-shohan.github.io/finance-tracker/`n" -ForegroundColor Cyan
+    Write-Host "Live URL: https://gandharv-design.github.io/FINANCE-TRACKER/`n" -ForegroundColor Cyan
 }

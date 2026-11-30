@@ -12,7 +12,7 @@ if (-not $status) {
     Write-Host "No pending changes detected. Repository is up to date!" -ForegroundColor Yellow
 } else {
     git commit -m $Message
-    git push origin main
+    git push -u origin main --force
     Write-Host "`nDeployment pushed successfully!" -ForegroundColor Green
     Write-Host "Live URL: https://gandharv-design.github.io/FINANCE-TRACKER/`n" -ForegroundColor Cyan
 }

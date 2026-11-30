@@ -7,7 +7,7 @@ if "%commit_msg%"=="" set commit_msg=Update application
 
 git add .
 git commit -m "%commit_msg%"
-git push origin main
+git push -u origin main --force
 
 echo.
 echo ========================================================

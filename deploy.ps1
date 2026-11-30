@@ -1,0 +1,18 @@
+param(
+    [string]$Message = "Update application"
+)
+
+Write-Host "`n========================================================" -ForegroundColor Cyan
+Write-Host "   Deploying VAULT PRO to GitHub Pages" -ForegroundColor Cyan
+Write-Host "========================================================`n" -ForegroundColor Cyan
+
+git add .
+$status = (git status --porcelain)
+if (-not $status) {
+    Write-Host "No pending changes detected. Repository is up to date!" -ForegroundColor Yellow
+} else {
+    git commit -m $Message
+    git push origin main
+    Write-Host "`nDeployment pushed successfully!" -ForegroundColor Green
+    Write-Host "Live URL: https://sai-shohan.github.io/finance-tracker/`n" -ForegroundColor Cyan
+}

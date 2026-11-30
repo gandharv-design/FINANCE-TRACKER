@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VAULT PRO</title>
+  <meta name="description"
+    content="Executive Bento-Grid Command Center for personal finance tracking, interactive budget planning, and spending analytics in Indian Rupee (INR / ₹).">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            deepCharcoal: '#0A0D14',
+            surfaceCharcoal: '#111522',
+            charcoalLight: '#161C2E',
+            silverPlatinum: '#E2E8F0',
+            silverMid: '#CBD5E1',
+            silverMuted: '#94A3B8',
+            violetPrimary: '#8B5CF6',
+            violetLight: '#A78BFA',
+            emeraldAccent: '#10B981',
+            roseAccent: '#F43F5E',
+            amberAccent: '#F59E0B',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="bg-deepCharcoal text-slate-100 antialiased selection:bg-violet-600 selection:text-white min-h-screen">
+
+  <!-- =====================================================================
+       EXECUTIVE LOGIN SCREEN (AUTHENTICATION VIEW)
+       ===================================================================== -->
+  <div id="loginScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 login-backdrop">
+    <div
+      class="bento-card max-w-md w-full p-7 sm:p-8 relative border border-violet-500/40 shadow-2xl shadow-violet-950/50"
+      id="loginCard">
+      <!-- Luminous ambient top glow -->
+      <div class="absolute -top-16 -right-16 w-48 h-48 bg-violet-600/15 rounded-full blur-3xl pointer-events-none">
+      </div>
+      <div class="absolute -bottom-16 -left-16 w-48 h-48 bg-slate-400/5 rounded-full blur-2xl pointer-events-none">
+      </div>
+
+      <!-- Header & Branding -->
+      <div class="text-center space-y-3 mb-6 relative z-10">
+        <div class="relative w-14 h-14 mx-auto flex items-center justify-center">
+          <div class="absolute inset-0 rounded-full border-2 border-dashed border-violet-400/40 rupee-orbit"></div>
+          <div
+            class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-violet-600 via-purple-600 to-slate-200 flex items-center justify-center text-white text-lg font-bold shadow-lg shadow-violet-500/40 floating-figure ring-1 ring-white/30">
+            ₹
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-center gap-2">
+            <h1 class="text-xl font-extrabold tracking-tight text-white text-metallic-silver">VAULT <span
+                class="text-violet-400 font-mono text-sm font-semibold">PRO</span></h1>
+            <span
+              class="px-2 py-0.5 rounded text-[10px] font-bold bg-violet-500/20 text-violet-300 border border-violet-500/30 uppercase tracking-wide">INR
+              DESK</span>
+          </div>
+          <p class="text-xs text-silverMuted mt-1">Authenticate to unlock your Indian Rupee wealth telemetry</p>
+        </div>
+      </div>
+
+      <!-- Error Alert Message -->
+      <div id="loginErrorBanner"
+        class="hidden mb-4 p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2.5">
+        <svg class="w-4 h-4 flex-shrink-0 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+        <span id="loginErrorText" class="leading-tight">Incorrect master password.</span>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="space-y-4 relative z-10">
+        <!-- Account / Email Input -->
+        <div>
+          <label class="block text-xs font-semibold text-silverPlatinum mb-1.5 flex items-center justify-between">
+            <span>Executive Account</span>
+            <span class="text-[10px] text-silverMuted font-mono">en-IN Desk</span>
+          </label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-silverMuted">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
+              </svg>
+            </div>
+            <input type="email" id="loginEmail" value="personal@vault.finance" placeholder="personal@vault.finance"
+              class="glass-input pl-10 pr-3.5 py-2.5 rounded-xl text-xs w-full focus:ring-2 focus:ring-violet-500 font-mono"
+              required>
+          </div>
+        </div>
+
+        <!-- Master Password Input -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-xs font-semibold text-silverPlatinum">Master Password</label>
+            <button type="button" id="fillDemoPassBtn"
+              class="text-[10px] text-violet-400 hover:text-violet-300 underline font-mono cursor-pointer"
+              title="Quick fill demo credentials">
+              Fill Demo: vault2026
+            </button>
+          </div>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-silverMuted">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <input type="password" id="loginPassword" placeholder="Enter master password..."
+              class="glass-input pl-10 pr-10 py-2.5 rounded-xl text-xs w-full focus:ring-2 focus:ring-violet-500 font-mono tracking-wider"
+              required>
+            <!-- Show/Hide Password Eye Button -->
+            <button type="button" id="togglePasswordVisibilityBtn"
+              class="absolute inset-y-0 right-0 pr-3 flex items-center text-silverMuted hover:text-white"
+              title="Toggle password visibility">
+              <svg id="eyeIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Options: Remember Me -->
+        <div class="flex items-center justify-between text-xs pt-1">
+          <label class="flex items-center gap-2 cursor-pointer text-silverMuted hover:text-white">
+            <input type="checkbox" id="rememberMeCheckbox" checked
+              class="w-3.5 h-3.5 rounded bg-slate-900 border-silver-border text-violet-600 focus:ring-violet-500 cursor-pointer">
+            <span>Keep session active</span>
+          </label>
+          <span class="text-[11px] text-emerald-400 flex items-center gap-1 font-mono">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Local Security
+          </span>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" id="loginSubmitBtn"
+          class="w-full mt-2 py-3 px-4 rounded-xl text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-violet-600 via-purple-600 to-slate-200 hover:from-violet-500 hover:to-slate-100 text-white shadow-lg shadow-violet-600/30 hover:shadow-violet-500/45 transition-all flex items-center justify-center gap-2 active:scale-98">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
+              d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
+          </svg>
+          <span id="loginBtnText">Unlock Command Center</span>
+        </button>
+      </form>
+
+      <!-- Footnote -->
+      <div class="mt-6 pt-4 border-t border-white/5 text-center text-[10px] text-silverMuted space-y-1">
+        <p class="flex items-center justify-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+          256-Bit Encrypted Client-Side Vault
+        </p>
+        <p>Demo Credentials: Password is <strong class="text-violet-300 font-mono">vault2026</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN DASHBOARD APPLICATION WRAPPER
+       ===================================================================== -->
+  <div id="appLayout" class="hidden flex min-h-screen w-full">
+
+    <!-- Mobile Backdrop Overlay -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-black/70 backdrop-blur-md z-40 hidden md:hidden"></div>
+
+    <!-- =====================================================================
+       LEFT CORNER NAVIGATION MENU BAR (CHARCOAL, SILVER & VIOLET)
+       ===================================================================== -->
+    <aside id="appSidebar"
+      class="app-sidebar fixed md:sticky top-0 left-0 h-screen w-64 z-50 flex flex-col justify-between p-4 transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out shrink-0">
+
+      <!-- Top Branding & Navigation Links -->
+      <div class="space-y-6">
+
+        <!-- Brand Logo & Header -->
+        <div class="flex items-center justify-between px-2 pt-2">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-xl bg-gradient-to-tr from-violet-600 via-purple-500 to-slate-200 flex items-center justify-center shadow-lg shadow-violet-500/30 ring-1 ring-white/25 relative overflow-hidden">
+              <span class="text-white font-extrabold text-base tracking-tighter">₹</span>
+              <div class="absolute inset-0 bg-white/10 opacity-0 hover:opacity-100 transition-opacity"></div>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-base font-extrabold tracking-tight text-white">VAULT</span>
+                <span
+                  class="px-1.5 py-0.2 rounded text-[9px] font-bold tracking-wider bg-gradient-to-r from-violet-500 to-slate-300 text-white uppercase shadow-sm">INR</span>
+              </div>
+              <p class="text-[10px] text-silverMuted font-medium">Wealth Architecture</p>
+            </div>
+          </div>
+
+          <!-- Mobile close sidebar button -->
+          <button id="closeSidebarBtn" class="md:hidden text-silverMuted hover:text-white p-1">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Navigation Tabs (Home, Budgets, Analytics, Ledger, Insights) -->
+        <nav class="space-y-1.5">
+          <div
+            class="px-2 pb-1 text-[10px] font-semibold tracking-wider uppercase text-silverMuted flex items-center justify-between">
+            <span>Command Center</span>
+            <span class="text-[9px] font-mono text-violet-400">₹ LIVE</span>
+          </div>
+
+          <!-- Home Tab -->
+          <a href="#section-home" class="nav-tab-btn active" data-tab="home" id="tab-home">
+            <svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            <span>Home Dashboard</span>
+          </a>
+
+          <!-- Budgets Tab -->
+          <a href="#section-budgets" class="nav-tab-btn" data-tab="budgets" id="tab-budgets">
+            <svg class="w-4 h-4 text-silverPlatinum" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Budget Limits (₹)</span>
+          </a>
+
+          <!-- Analytics Tab -->
+          <a href="#section-analytics" class="nav-tab-btn" data-tab="analytics" id="tab-analytics">
+            <svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+            <span>Analytics & Trends</span>
+          </a>
+
+          <!-- Ledger Tab -->
+          <a href="#section-ledger" class="nav-tab-btn" data-tab="ledger" id="tab-ledger">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>Transaction Ledger</span>
+          </a>
+
+          <!-- Insights Tab -->
+          <a href="#section-insights" class="nav-tab-btn" data-tab="insights" id="tab-insights">
+            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+            <span>Smart AI Insights</span>
+          </a>
+        </nav>
+
+        <!-- Quick Action Card in Sidebar -->
+        <div class="px-2 pt-2">
+          <div
+            class="p-3.5 rounded-xl bg-gradient-to-br from-violet-950/60 via-surfaceCharcoal to-charcoalLight/90 border border-violet-500/25 relative overflow-hidden">
+            <div
+              class="absolute -right-4 -bottom-4 w-16 h-16 bg-violet-500/15 rounded-full blur-xl pointer-events-none">
+            </div>
+            <div class="flex items-center gap-1.5 text-[10px] font-semibold text-violet-300 uppercase tracking-wider">
+              <span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span>
+              Rupee Liquidity
+            </div>
+            <p class="text-xs text-silverPlatinum mt-1 leading-snug">Instant INR inflow/outflow reconciliation.</p>
+            <a href="#section-quickadd"
+              class="mt-2.5 inline-flex items-center gap-1.5 text-[11px] font-semibold text-violet-400 hover:text-violet-300 transition-colors">
+              <span>Add Rupee Entry</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom User Profile & Live System Status -->
+      <div class="pt-4 border-t border-white/5 space-y-3">
+        <div class="flex items-center justify-between px-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-[11px] font-medium text-silverMuted">INR Cloud Engine</span>
+          </div>
+          <span class="text-[10px] font-mono-nums text-violet-400">Active</span>
+        </div>
+
+        <!-- User Profile Badge & Lock Button -->
+        <div class="flex items-center gap-2">
+          <div
+            class="flex items-center gap-3 p-2 rounded-xl bg-white/[0.03] border border-white/5 hover:bg-white/[0.06] transition-colors flex-1 min-w-0">
+            <div
+              class="w-8 h-8 rounded-full bg-gradient-to-tr from-violet-600 via-purple-600 to-slate-200 flex items-center justify-center font-bold text-xs text-white shadow-sm ring-1 ring-white/20">
+              VT
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-semibold text-white truncate" id="sidebarUserName">Executive Vault</p>
+              <p class="text-[10px] text-silverMuted truncate" id="sidebarUserEmail">personal@vault.finance</p>
+            </div>
+          </div>
+          <button id="lockVaultBtn"
+            class="p-2.5 rounded-xl bg-slate-800/80 hover:bg-rose-500/20 text-silverMuted hover:text-rose-400 border border-silver-border hover:border-rose-500/30 transition-all flex-shrink-0"
+            title="Lock Vault / Sign Out">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- =====================================================================
+       MAIN CONTENT COMMAND CENTER (CHARCOAL, SILVER & VIOLET)
+       ===================================================================== -->
+    <main class="flex-1 flex flex-col min-w-0 min-h-screen">
+
+      <!-- Top Sticky Command Bar -->
+      <header
+        class="sticky top-0 z-30 glass-panel border-b border-silver-border px-4 sm:px-8 py-3.5 flex items-center justify-between gap-4">
+
+        <!-- Left: Mobile Menu Toggle & Title -->
+        <div class="flex items-center gap-3">
+          <button id="openSidebarBtn"
+            class="md:hidden p-2 rounded-xl bg-slate-800/80 text-silverPlatinum hover:text-white border border-silver-border">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-sm font-extrabold text-white tracking-tight">Executive Financial Desk</h2>
+              <span
+                class="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-violet-500/15 text-violet-300 border border-violet-500/30">
+                <span class="w-1.5 h-1.5 rounded-full bg-violet-400 mr-1 animate-pulse"></span> INR ₹ Format
+              </span>
+            </div>
+            <p class="text-[11px] text-silverMuted hidden sm:block">Real-time Rupee liquidity, budget pacing & wealth
+              telemetry</p>
+          </div>
+        </div>
+
+        <!-- Right: Month Selector & Quick Actions -->
+        <div class="flex items-center gap-2.5">
+
+          <!-- Month Selector Dropdown -->
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-silverMuted">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <select id="monthSelector"
+              class="glass-input pl-8 pr-7 py-1.5 rounded-xl text-xs font-medium focus:ring-2 focus:ring-violet-500 cursor-pointer appearance-none">
+              <!-- Dynamically populated -->
+            </select>
+            <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center pointer-events-none text-silverMuted">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Export CSV Button -->
+          <button id="exportCsvBtn"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800/80 hover:bg-slate-700 text-silverPlatinum border border-silver-border transition-all flex items-center gap-1.5"
+            title="Export Ledger to CSV">
+            <svg class="w-3.5 h-3.5 text-silverMuted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span class="hidden sm:inline">Export</span>
+          </button>
+
+          <!-- Reset Demo Data Button -->
+          <button id="resetDemoBtn"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800/80 hover:bg-rose-500/20 text-silverMuted hover:text-rose-300 border border-silver-border hover:border-rose-500/30 transition-all flex items-center gap-1.5"
+            title="Reset all transactions and budgets to factory default">
+            <svg class="w-3.5 h-3.5 text-silverMuted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span class="hidden sm:inline">Reset Demo</span>
+          </button>
+
+        </div>
+      </header>
+
+      <!-- Scrollable Workspace Body -->
+      <div class="p-4 sm:p-8 space-y-8 max-w-7xl w-full mx-auto">
+
+        <!-- =====================================================================
+           VISUAL FIGURES & FINANCIAL HEALTH GAUGE BANNER (NEW INTERACTIVE FIGURES)
+           ===================================================================== -->
+        <section
+          class="bento-card p-5 bg-gradient-to-r from-surfaceCharcoal via-charcoalLight to-violet-950/40 border border-violet-500/30 relative overflow-hidden">
+          <!-- Ambient shimmer particles -->
+          <div class="absolute -right-16 -top-16 w-56 h-56 bg-violet-600/10 rounded-full blur-3xl pointer-events-none">
+          </div>
+          <div class="absolute left-1/3 -bottom-16 w-48 h-48 bg-slate-400/5 rounded-full blur-2xl pointer-events-none">
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center relative z-10">
+
+            <!-- Figure 1: 3D Orbiting Rupee Graphic & Title -->
+            <div class="md:col-span-5 flex items-center gap-4">
+              <div class="relative w-16 h-16 flex-shrink-0 flex items-center justify-center">
+                <!-- Orbit Ring -->
+                <div class="absolute inset-0 rounded-full border-2 border-dashed border-violet-400/40 rupee-orbit">
+                </div>
+                <!-- Center Rupee Orb -->
+                <div
+                  class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-violet-600 via-purple-600 to-slate-200 flex items-center justify-center text-white text-xl font-bold shadow-lg shadow-violet-500/40 floating-figure ring-1 ring-white/30">
+                  ₹
+                </div>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="text-base font-extrabold text-white tracking-tight text-metallic-silver">Indian Rupee
+                    Treasury Desk</h3>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide uppercase badge-violet">INR
+                    Master</span>
+                </div>
+                <p class="text-xs text-silverMuted mt-1 leading-relaxed">
+                  Autonomous spending velocity analyzer calibrated for Indian household & executive cash flows.
+                </p>
+              </div>
+            </div>
+
+            <!-- Figure 2: Interactive SVG Circular Health Gauge -->
+            <div
+              class="md:col-span-4 flex items-center justify-center sm:justify-start gap-4 border-y md:border-y-0 md:border-x border-white/5 py-3 md:py-0 md:px-6">
+              <div class="relative w-16 h-16 flex items-center justify-center flex-shrink-0">
+                <svg class="w-16 h-16 transform -rotate-90" viewBox="0 0 90 90">
+                  <!-- Background track -->
+                  <circle cx="45" cy="45" r="38" stroke="rgba(255,255,255,0.08)" stroke-width="7" fill="transparent" />
+                  <!-- Animated Progress Circle -->
+                  <circle id="healthScoreCircle" cx="45" cy="45" r="38" stroke="url(#violetGradient)" stroke-width="7"
+                    stroke-linecap="round" fill="transparent" stroke-dasharray="238.76" stroke-dashoffset="35.8"
+                    class="gauge-circle" />
+                  <!-- Gradient def -->
+                  <defs>
+                    <linearGradient id="violetGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#a78bfa" />
+                      <stop offset="100%" stop-color="#8b5cf6" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span id="healthScoreValue" class="text-sm font-extrabold font-mono-nums text-white">88</span>
+                </div>
+              </div>
+              <div>
+                <p class="text-xs font-semibold text-white">Financial Health Index</p>
+                <p id="healthScoreTier" class="text-[11px] font-bold text-violet-300 mt-0.5">Prime Standing (Top 5%)</p>
+                <p class="text-[10px] text-silverMuted">Savings discipline & budget cushion</p>
+              </div>
+            </div>
+
+            <!-- Figure 3: Annualized Wealth Accumulation Readout -->
+            <div class="md:col-span-3 flex flex-col justify-center">
+              <span class="text-[10px] uppercase font-semibold text-silverMuted tracking-wider">Annualized Liquid
+                Surplus</span>
+              <p id="heroSurplusCompact"
+                class="text-xl sm:text-2xl font-extrabold font-mono-nums text-white mt-0.5 text-luminous-violet">₹0.00
+              </p>
+              <span class="text-[10px] text-emerald-400 mt-1 flex items-center gap-1 font-medium">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                </svg>
+                On track for high wealth accumulation
+              </span>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ==========================================
+           SECTION 1: HOME & HERO KPI ROW
+           ========================================== -->
+        <section id="section-home" class="scroll-mt-20 space-y-4">
+
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-silverMuted flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-violet-500 shadow-sm shadow-violet-500"></span>
+                Core Liquidity & Performance Metrics (INR ₹)
+              </h3>
+            </div>
+            <span class="text-[11px] font-mono-nums text-silverMuted">En-IN Tabular Format</span>
+          </div>
+
+          <!-- 4 Hero Bento KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+            <!-- Card 1: Total Balance -->
+            <div class="bento-card bento-card-interactive p-5 relative group">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-medium text-silverMuted">Total Net Balance</span>
+                <div
+                  class="w-8 h-8 rounded-lg bg-violet-500/15 text-violet-300 flex items-center justify-center border border-violet-500/30 shadow-sm">
+                  <span class="font-bold text-sm">₹</span>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <p id="kpiTotalBalance" class="text-2xl sm:text-3xl font-bold font-mono-nums text-white tracking-tight">
+                  ₹0.00</p>
+                <div class="pt-1">
+                  <span id="kpiBalanceTrend"
+                    class="text-[11px] font-semibold px-2 py-0.5 rounded-full inline-flex items-center gap-1 badge-emerald">
+                    +₹0.00 net this month
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Monthly Income -->
+            <div class="bento-card bento-card-interactive p-5 relative group">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-medium text-silverMuted">Monthly Inflow</span>
+                <div
+                  class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center border border-emerald-500/30 shadow-sm">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M7 11l5-5m0 0l5 5m-5-5v12" />
+                  </svg>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <p id="kpiMonthlyIncome"
+                  class="text-2xl sm:text-3xl font-bold font-mono-nums text-emerald-400 tracking-tight">₹0.00</p>
+                <div class="pt-1">
+                  <span id="kpiIncomeTrend"
+                    class="text-[11px] font-semibold px-2 py-0.5 rounded-full inline-flex items-center gap-1 badge-emerald">
+                    +0.0% vs last mo
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Total Expenses -->
+            <div class="bento-card bento-card-interactive p-5 relative group">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-medium text-silverMuted">Total Outflow</span>
+                <div
+                  class="w-8 h-8 rounded-lg bg-rose-500/15 text-rose-400 flex items-center justify-center border border-rose-500/30 shadow-sm">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M17 13l-5 5m0 0l-5-5m5 5V6" />
+                  </svg>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <p id="kpiTotalExpenses"
+                  class="text-2xl sm:text-3xl font-bold font-mono-nums text-rose-400 tracking-tight">₹0.00</p>
+                <div class="pt-1">
+                  <span id="kpiExpenseTrend"
+                    class="text-[11px] font-semibold px-2 py-0.5 rounded-full inline-flex items-center gap-1 badge-amber">
+                    0% of budget
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4: Savings Rate (%) -->
+            <div class="bento-card bento-card-interactive p-5 relative group">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-medium text-silverMuted">Net Savings Rate</span>
+                <div
+                  class="w-8 h-8 rounded-lg bg-violet-500/15 text-violet-300 flex items-center justify-center border border-violet-500/30 shadow-sm">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                  </svg>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <p id="kpiSavingsRate" class="text-2xl sm:text-3xl font-bold font-mono-nums text-white tracking-tight">
+                  0.0%</p>
+                <div class="pt-1">
+                  <span id="kpiSavingsTrend"
+                    class="text-[11px] font-semibold px-2 py-0.5 rounded-full inline-flex items-center gap-1 badge-violet">
+                    On Track
+                  </span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ==========================================
+           SECTION 2: PROMINENT QUICK-ADD BAR (₹)
+           ========================================== -->
+        <section id="section-quickadd" class="bento-card p-4 sm:p-5 relative scroll-mt-20">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-xs font-bold text-silverPlatinum uppercase tracking-wider flex items-center gap-2">
+              <svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+              </svg>
+              Quick Add Rupee Transaction
+            </h3>
+            <span class="text-[11px] text-silverMuted font-mono-nums hidden sm:inline">Instant reactive
+              re-calculation</span>
+          </div>
+
+          <form id="quickAddForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
+            <!-- Type Segmented Switch: Expense / Income -->
+            <div
+              class="lg:col-span-3 flex items-center bg-slate-900/90 p-1 rounded-xl border border-silver-border relative">
+              <label class="flex-1 text-center py-1.5 text-xs font-medium cursor-pointer z-10 transition-colors"
+                id="labelExpense">
+                <input type="radio" name="quickType" id="typeExpense" value="expense" checked class="sr-only">
+                <span class="text-white flex items-center justify-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-rose-500"></span> Expense
+                </span>
+              </label>
+              <label class="flex-1 text-center py-1.5 text-xs font-medium cursor-pointer z-10 transition-colors"
+                id="labelIncome">
+                <input type="radio" name="quickType" id="typeIncome" value="income" class="sr-only">
+                <span class="text-silverMuted hover:text-white flex items-center justify-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Income
+                </span>
+              </label>
+            </div>
+
+            <!-- Description Input -->
+            <div class="lg:col-span-3">
+              <input type="text" id="quickAddDesc" placeholder="Description (e.g. Swiggy Gourmet, Zomato)"
+                class="glass-input w-full px-3.5 py-2.5 rounded-xl text-xs placeholder-silverMuted focus:ring-2 focus:ring-violet-500"
+                required>
+            </div>
+
+            <!-- Amount Input in INR -->
+            <div class="lg:col-span-2 relative">
+              <span
+                class="absolute inset-y-0 left-0 pl-3 flex items-center text-silverMuted font-mono-nums text-xs">₹</span>
+              <input type="number" id="quickAddAmount" step="1" min="1" placeholder="0"
+                class="glass-input w-full pl-7 pr-3 py-2.5 rounded-xl text-xs font-mono-nums placeholder-silverMuted focus:ring-2 focus:ring-violet-500"
+                required>
+            </div>
+
+            <!-- Category Dropdown -->
+            <div class="lg:col-span-2">
+              <select id="quickAddCategory"
+                class="glass-input w-full px-3 py-2.5 rounded-xl text-xs cursor-pointer appearance-none">
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+
+            <!-- Date Input -->
+            <div class="lg:col-span-2 hidden xl:block">
+              <input type="date" id="quickAddDate"
+                class="glass-input w-full px-3 py-2.5 rounded-xl text-xs font-mono-nums text-silverPlatinum">
+            </div>
+
+            <!-- Add Button -->
+            <div class="lg:col-span-2 xl:col-span-2">
+              <button type="submit"
+                class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-gradient-to-r from-violet-600 via-purple-600 to-slate-200 hover:from-violet-500 hover:to-slate-100 text-white shadow-lg shadow-violet-600/30 hover:shadow-violet-500/40 transition-all flex items-center justify-center gap-2 active:scale-98">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
+                    d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                </svg>
+                <span>Add Transaction</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ==========================================
+           SECTION 3: COMMAND GRID (BUDGETS & ANALYTICS)
+           ========================================== -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+          <!-- LEFT COLUMN (7 cols): BUDGET ALLOCATIONS & SLIDERS (INR) -->
+          <section id="section-budgets" class="lg:col-span-7 space-y-6 scroll-mt-20">
+            <div class="bento-card p-5">
+              <div
+                class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-white/5">
+                <div>
+                  <h3 class="text-sm font-bold text-white tracking-tight flex items-center gap-2">
+                    <svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Monthly Category Budget Allocations (₹)
+                  </h3>
+                  <p class="text-xs text-silverMuted mt-0.5">Drag range sliders to calibrate category monthly caps in
+                    Indian Rupees</p>
+                </div>
+                <div class="flex items-center gap-2 text-xs">
+                  <span class="inline-flex items-center gap-1 text-[11px] text-silverMuted">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span> &lt;70%
+                  </span>
+                  <span class="inline-flex items-center gap-1 text-[11px] text-silverMuted">
+                    <span class="w-2 h-2 rounded-full bg-amber-400"></span> 70-99%
+                  </span>
+                  <span class="inline-flex items-center gap-1 text-[11px] text-silverMuted">
+                    <span class="w-2 h-2 rounded-full bg-rose-400"></span> &ge;100%
+                  </span>
+                </div>
+              </div>
+
+              <!-- Dynamic Category Slider Cards Grid -->
+              <div id="budgetCategoryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <!-- Populated dynamically via JS -->
+              </div>
+            </div>
+          </section>
+
+          <!-- RIGHT COLUMN (5 cols): CHARTS & SMART TIPS -->
+          <div class="lg:col-span-5 space-y-6">
+
+            <!-- Section: Analytics Charts -->
+            <section id="section-analytics" class="space-y-6 scroll-mt-20">
+
+              <!-- Donut Chart: Spending Breakdown -->
+              <div class="bento-card p-5">
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="text-xs font-bold text-silverPlatinum uppercase tracking-wider flex items-center gap-2">
+                    <svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
+                    </svg>
+                    Spending Breakdown (₹)
+                  </h3>
+                  <span class="text-[11px] font-mono-nums text-silverMuted">Monthly Share</span>
+                </div>
+
+                <!-- Donut canvas with center readout -->
+                <div class="relative h-56 flex items-center justify-center">
+                  <canvas id="spendingDonutChart"></canvas>
+                  <div
+                    class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
+                    <span class="text-[11px] uppercase tracking-wider text-silverMuted font-medium">Total Spent</span>
+                    <span id="donutCenterAmount" class="text-lg font-bold font-mono-nums text-white">₹0</span>
+                  </div>
+                </div>
+
+                <!-- Dynamic Legend Pills -->
+                <div id="donutLegendContainer"
+                  class="mt-3 pt-3 border-t border-white/5 grid grid-cols-2 gap-x-2 gap-y-1">
+                  <!-- Populated via charts.js -->
+                </div>
+              </div>
+
+              <!-- Cashflow Trend Chart -->
+              <div class="bento-card p-5">
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="text-xs font-bold text-silverPlatinum uppercase tracking-wider flex items-center gap-2">
+                    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+                    </svg>
+                    Inflow vs. Outflow Trend
+                  </h3>
+                  <div class="flex items-center bg-slate-900 p-0.5 rounded-lg border border-silver-border">
+                    <button id="chartViewLineBtn"
+                      class="px-2 py-0.5 rounded text-[11px] font-medium bg-violet-600 text-white transition-colors"
+                      title="Line area view">Line</button>
+                    <button id="chartViewBarBtn"
+                      class="px-2 py-0.5 rounded text-[11px] font-medium text-silverMuted hover:text-white transition-colors"
+                      title="Grouped bar view">Bar</button>
+                  </div>
+                </div>
+
+                <div class="h-48 relative">
+                  <canvas id="cashflowTrendChart"></canvas>
+                </div>
+              </div>
+
+            </section>
+
+            <!-- Section: Smart AI Financial Tips Deck -->
+            <section id="section-insights"
+              class="bento-card p-5 border-violet-500/30 bg-gradient-to-b from-charcoalLight/90 to-surfaceCharcoal relative overflow-hidden scroll-mt-20">
+              <div
+                class="absolute -top-12 -right-12 w-32 h-32 bg-violet-500/10 rounded-full blur-2xl pointer-events-none">
+              </div>
+
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-xs font-bold text-violet-300 uppercase tracking-wider flex items-center gap-2">
+                  <svg class="w-4 h-4 text-violet-400 animate-pulse" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                  </svg>
+                  Smart Financial Intelligence
+                </h3>
+                <span
+                  class="text-[10px] uppercase font-mono tracking-wider px-2 py-0.5 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/30">AI
+                  Insights</span>
+              </div>
+
+              <!-- Dynamic Tips Carousel Container -->
+              <div id="tipsDeckContainer" class="min-h-[148px]">
+                <!-- Rendered dynamically by js/tips.js -->
+              </div>
+            </section>
+
+          </div>
+        </div>
+
+        <!-- ==========================================
+           SECTION 4: FILTERABLE TRANSACTION LEDGER
+           ========================================== -->
+        <section id="section-ledger" class="bento-card p-5 space-y-4 scroll-mt-20">
+          <!-- Ledger Header & Search Controls -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-sm font-bold text-white tracking-tight flex items-center gap-2">
+                  <svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                  Transaction Ledger & Records (INR ₹)
+                </h3>
+                <span id="ledgerCountBadge"
+                  class="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-silverPlatinum font-mono-nums">0
+                  records</span>
+              </div>
+              <p class="text-xs text-silverMuted mt-0.5">Filter, search, edit, or remove recorded cash transactions</p>
+            </div>
+
+            <!-- Search Bar & Filters -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              <!-- Real-time Search Input -->
+              <div class="relative w-full sm:w-64">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-silverMuted">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                </div>
+                <input type="text" id="ledgerSearchInput" placeholder="Search description, category, ₹ amount..."
+                  class="glass-input pl-9 pr-3 py-1.5 rounded-xl text-xs w-full placeholder-silverMuted focus:ring-2 focus:ring-violet-500">
+              </div>
+
+              <!-- Type filter dropdown -->
+              <select id="ledgerTypeFilter" class="glass-input px-3 py-1.5 rounded-xl text-xs cursor-pointer">
+                <option value="all">All Types</option>
+                <option value="expense">Expenses Only</option>
+                <option value="income">Income Only</option>
+              </select>
+
+              <!-- Sort dropdown -->
+              <select id="ledgerSortSelect" class="glass-input px-3 py-1.5 rounded-xl text-xs cursor-pointer">
+                <option value="date-desc">Newest First</option>
+                <option value="date-asc">Oldest First</option>
+                <option value="amount-desc">Amount: High to Low</option>
+                <option value="amount-asc">Amount: Low to High</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div id="categoryPillsContainer" class="flex items-center gap-2 overflow-x-auto pb-1 pt-1 no-scrollbar">
+            <!-- Injected via app.js -->
+          </div>
+
+          <!-- Transactions Table -->
+          <div class="overflow-x-auto border border-white/5 rounded-xl">
+            <table class="w-full text-left text-xs">
+              <thead
+                class="bg-slate-900/80 text-silverMuted font-semibold uppercase tracking-wider text-[10px] border-b border-silver-border">
+                <tr>
+                  <th scope="col" class="py-3 px-4">Transaction / Category</th>
+                  <th scope="col" class="py-3 px-4">Date</th>
+                  <th scope="col" class="py-3 px-4">Type</th>
+                  <th scope="col" class="py-3 px-4 text-right">Amount (₹)</th>
+                  <th scope="col" class="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ledgerTbody" class="divide-y divide-white/[0.04]">
+                <!-- Rendered by app.js -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <footer
+          class="pt-4 pb-10 text-center text-xs text-silverMuted flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-silver-border">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-violet-500"></span>
+            <span>VAULT PRO Command Center &bull; Indian Rupee Architecture &copy; 2026</span>
+          </div>
+          <p class="font-mono-nums text-[11px] text-silverMuted">En-IN Currency Format &bull; LocalStorage Synced</p>
+        </footer>
+
+      </div>
+
+    </main>
+  </div> <!-- End #appLayout -->
+
+  <!-- ==========================================
+       EDIT TRANSACTION MODAL
+       ========================================== -->
+  <div id="editTxModal" class="fixed inset-0 z-50 hidden items-center justify-center modal-backdrop p-4">
+    <div
+      class="bento-card bg-surfaceCharcoal border border-silver-border w-full max-w-md p-6 rounded-2xl shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+          <svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+          Edit Rupee Transaction
+        </h3>
+        <button id="closeEditModalBtn" class="text-silverMuted hover:text-white p-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="editTxForm" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-medium text-silverPlatinum mb-1">Description</label>
+          <input type="text" id="editTxDesc" class="glass-input w-full px-3 py-2 rounded-xl text-xs" required>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-silverPlatinum mb-1">Amount (₹)</label>
+            <input type="number" id="editTxAmount" step="1" min="1"
+              class="glass-input w-full px-3 py-2 rounded-xl text-xs font-mono-nums" required>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-silverPlatinum mb-1">Date</label>
+            <input type="date" id="editTxDate" class="glass-input w-full px-3 py-2 rounded-xl text-xs font-mono-nums"
+              required>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-silverPlatinum mb-1">Type</label>
+            <select id="editTxType" class="glass-input w-full px-3 py-2 rounded-xl text-xs">
+              <option value="expense">Expense</option>
+              <option value="income">Income</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-silverPlatinum mb-1">Category</label>
+            <select id="editTxCategory" class="glass-input w-full px-3 py-2 rounded-xl text-xs">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-white/10">
+          <button type="button" id="cancelEditBtn"
+            class="px-4 py-2 rounded-xl text-xs text-silverMuted hover:text-white bg-slate-800 hover:bg-slate-700 transition-colors">
+            Cancel
+          </button>
+          <button type="submit"
+            class="px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 text-white transition-colors">
+            Save Changes
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <!-- Application Modular Scripts -->
+  <script type="module" src="js/app.js"></script>
+</body>
+
+</html>

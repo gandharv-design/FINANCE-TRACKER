@@ -1,0 +1,10 @@
+# Local debug profile
+chrome_dev_prof/
+*chrome_dev_prof*
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

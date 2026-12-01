@@ -6,12 +6,10 @@ A modern, highly interactive Bento-Grid Command Center for personal finance trac
 
 ## Visual Aesthetic & Design System
 
-- **Command Center Layout:** Modern Bento-Grid layout with glassmorphism overlays and hover micro-glow transitions.
-- **Color Palette:**
-  - **Background:** Deep Slate (`#0B0F19`) with subtle radial ambient gradients
-  - **Surface Bento Cards:** Elevated Charcoal (`#131A2A`) with `1px solid rgba(255,255,255,0.08)` borders and hover glow transitions
-  - **Accents:** Emerald (`#10B981`) for Income/Savings, Rose (`#F43F5E`) for Expenses/Alerts, Amber (`#F59E0B`) for Budget Warnings, and Indigo (`#6366F1`) for primary controls
-- **Typography:** Google Fonts `'Inter'` for UI controls and `'JetBrains Mono'` (with `tabular-nums`) for currency amounts, percentages, and metrics.
+- **Layout:** A compact finance dashboard with clear navigation, a four-metric overview, budget tools, charts, and a searchable ledger.
+- **Surfaces:** Warm off-white page background, white cards, fine neutral borders, and restrained shadows.
+- **Accents:** Muted sage for primary actions and income, with subdued terracotta and ochre for expense and budget states.
+- **Typography:** Inter for UI controls and JetBrains Mono with tabular numerals for currency amounts and metrics.
 
 ---
 
@@ -51,7 +49,7 @@ A modern, highly interactive Bento-Grid Command Center for personal finance trac
   - Responsive legend pills below chart with category colored indicators.
 - **Income vs. Expense Trend Chart (Chart.js):**
   - 6-month historical inflow vs outflow analysis.
-  - Interactive view mode toggle between **Line area** (smooth glowing gradients) and **Grouped bars**.
+  - Interactive view mode toggle between a simple **Line** chart and **Grouped bars**.
 - **Smart Financial Intelligence Deck (Carousel Widget):**
   - Algorithmic analysis of spend velocity and budget health.
   - Dynamically generates actionable tips:
@@ -80,7 +78,7 @@ A modern, highly interactive Bento-Grid Command Center for personal finance trac
 c:\finance tracker\
 ├── index.html                  # Semantic HTML5 layout with Tailwind CSS & Chart.js
 ├── css\
-│   └── styles.css              # Bento glassmorphism, glowing badges, range sliders, animations
+│   └── styles.css              # Neutral dashboard theme, responsive controls, and animations
 ├── js\
 │   ├── state.js                # Central state manager, localStorage persistence, default dataset
 │   ├── charts.js               # Chart.js donut and cashflow trend line/bar configurations

@@ -1,481 +1,425 @@
-/* ==========================================================================
-   VAULT PRO — Charcoal, Silver & Violet Palette
-   Indian Rupee (INR / ₹) Financial Command Center & Visual Figures
-   ========================================================================== */
-
+/* VAULT personal finance — calm, compact dashboard theme */
 :root {
-  /* Charcoal Base */
-  --bg-charcoal: #0a0d14;
-  --surface-charcoal: #111522;
-  --surface-elevated: #161c2e;
-  --surface-card: rgba(18, 23, 38, 0.75);
-  --surface-card-hover: rgba(25, 33, 54, 0.88);
-  
-  /* Silver & Metallic Accents */
-  --silver-bright: #ffffff;
-  --silver-light: #f1f5f9;
-  --silver-platinum: #e2e8f0;
-  --silver-mid: #cbd5e1;
-  --silver-muted: #94a3b8;
-  --silver-border: rgba(226, 232, 240, 0.12);
-  --silver-border-hover: rgba(226, 232, 240, 0.32);
-  --silver-glow: rgba(226, 232, 240, 0.15);
-
-  /* Violet & Royal Neon Accents */
-  --violet-primary: #8b5cf6;
-  --violet-vibrant: #7c3aed;
-  --violet-light: #a78bfa;
-  --violet-deep: #2e1065;
-  --violet-glow: rgba(139, 92, 246, 0.4);
-  --violet-glow-subtle: rgba(139, 92, 246, 0.18);
-
-  /* Functional Accents */
-  --accent-emerald: #10b981;
-  --accent-rose: #f43f5e;
-  --accent-amber: #f59e0b;
-  --accent-cyan: #06b6d4;
+  color-scheme: light;
+  --bg-charcoal: #f5f4f0;
+  --surface-charcoal: #ffffff;
+  --surface-elevated: #f7f8f5;
+  --surface-card: #ffffff;
+  --surface-card-hover: #fbfcfa;
+  --ink: #252d27;
+  --silver-bright: #252d27;
+  --silver-light: #343d36;
+  --silver-platinum: #465149;
+  --silver-mid: #59645c;
+  --silver-muted: #6d776f;
+  --silver-border: #e1e5df;
+  --silver-border-hover: #cbd3cc;
+  --silver-glow: transparent;
+  --violet-primary: #536b59;
+  --violet-vibrant: #435a49;
+  --violet-light: #708675;
+  --violet-deep: #34473a;
+  --violet-glow: transparent;
+  --violet-glow-subtle: transparent;
+  --accent-emerald: #4f7658;
+  --accent-rose: #a65f58;
+  --accent-amber: #927137;
+  --accent-cyan: #5c7d79;
 }
 
-/* Global Background with Ambient Charcoal, Silver & Violet Glows */
+* {
+  scrollbar-color: #cbd2cb transparent;
+}
+
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: var(--bg-charcoal);
-  color: var(--silver-light);
   min-height: 100vh;
   overflow-x: hidden;
-  background-image:
-    radial-gradient(circle at 12% 14%, rgba(139, 92, 246, 0.18) 0%, transparent 45%),
-    radial-gradient(circle at 88% 18%, rgba(226, 232, 240, 0.08) 0%, transparent 42%),
-    radial-gradient(circle at 50% 50%, rgba(124, 58, 237, 0.07) 0%, transparent 50%),
-    radial-gradient(circle at 85% 85%, rgba(167, 139, 250, 0.1) 0%, transparent 42%),
-    radial-gradient(circle at 15% 85%, rgba(16, 185, 129, 0.06) 0%, transparent 40%);
-  background-attachment: fixed;
+  background: var(--bg-charcoal);
+  color: var(--ink);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-/* Tabular Numbers for Indian Rupee figures */
+::selection {
+  background: #dce7de;
+  color: var(--ink);
+}
+
 .font-mono-nums {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
 }
 
-/* Metallic Silver Gradient Text */
-.text-metallic-silver {
-  background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 45%, #94a3b8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Luminous Violet Gradient Text */
+.text-metallic-silver,
 .text-luminous-violet {
-  background: linear-gradient(135deg, #c4b5fd 0%, #a78bfa 50%, #8b5cf6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  background: none;
+  color: var(--ink);
+  -webkit-text-fill-color: currentColor;
 }
 
-/* Left Sidebar Navigation */
 .app-sidebar {
-  background: rgba(14, 18, 30, 0.88);
-  backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
+  background: #fff;
   border-right: 1px solid var(--silver-border);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), width 0.3s ease;
+  transition: transform 0.25s ease;
 }
 
 .nav-tab-btn {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
   width: 100%;
+  gap: 0.75rem;
   padding: 0.65rem 0.85rem;
-  border-radius: 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.65rem;
+  color: var(--silver-muted);
   font-size: 0.8125rem;
   font-weight: 500;
-  color: var(--silver-muted);
-  border: 1px solid transparent;
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-  position: relative;
+  transition: background-color 0.16s ease, color 0.16s ease;
 }
 
 .nav-tab-btn:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(226, 232, 240, 0.12);
+  color: var(--ink);
+  background: #f5f6f3;
 }
 
 .nav-tab-btn.active {
-  color: #ffffff;
-  background: linear-gradient(135deg, rgba(139, 92, 246, 0.28) 0%, rgba(124, 58, 237, 0.16) 100%);
-  border-color: rgba(167, 139, 250, 0.45);
-  box-shadow: 0 4px 18px -2px rgba(139, 92, 246, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  color: #3e5945;
+  background: #edf2ed;
+  border-color: #e3eae3;
+  box-shadow: none;
 }
 
 .nav-tab-btn.active::before {
-  content: '';
   position: absolute;
-  left: -2px;
-  top: 18%;
-  bottom: 18%;
-  width: 3.5px;
-  border-radius: 9999px;
-  background: linear-gradient(180deg, #a78bfa, #8b5cf6);
-  box-shadow: 0 0 12px rgba(139, 92, 246, 0.9);
+  inset: 22% auto 22% -1px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--violet-primary);
+  content: "";
 }
 
-/* Bento Surface Card with Silver Top-Bevel & Charcoal Glass */
 .bento-card {
-  background: linear-gradient(145deg, rgba(18, 24, 40, 0.78) 0%, rgba(13, 17, 30, 0.9) 100%);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--silver-border);
-  border-radius: 1.15rem;
-  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
   overflow: hidden;
-  box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.55);
+  border: 1px solid var(--silver-border);
+  border-radius: 0.9rem;
+  background: var(--surface-card);
+  box-shadow: 0 1px 2px rgb(28 38 30 / 4%);
+  transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
 .bento-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(226, 232, 240, 0.22) 20%, rgba(167, 139, 250, 0.45) 50%, rgba(226, 232, 240, 0.22) 80%, transparent);
-  pointer-events: none;
+  display: none;
 }
 
 .bento-card:hover {
   border-color: var(--silver-border-hover);
-  box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.7), 0 0 25px -4px rgba(139, 92, 246, 0.18);
+  box-shadow: 0 2px 5px rgb(28 38 30 / 5%);
 }
 
 .bento-card-interactive:hover {
-  transform: translateY(-2px);
-  border-color: rgba(167, 139, 250, 0.4);
-  box-shadow: 0 22px 50px -12px rgba(0, 0, 0, 0.8), 0 0 35px -2px rgba(139, 92, 246, 0.28);
+  transform: none;
 }
 
-/* Glass Inputs & Panels */
 .glass-panel {
-  background: rgba(15, 20, 35, 0.82);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid var(--silver-border);
+  background: rgb(255 255 255 / 96%);
+  border-color: var(--silver-border);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .glass-input {
-  background: rgba(10, 13, 24, 0.75);
-  border: 1px solid rgba(226, 232, 240, 0.12);
-  color: #ffffff;
-  transition: all 0.2s ease;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #d9dfd9;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.glass-input::placeholder {
+  color: #7a847c;
+  opacity: 1;
 }
 
 .glass-input:focus {
-  background: rgba(16, 22, 42, 0.95);
-  border-color: var(--violet-primary);
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.3), 0 0 20px rgba(139, 92, 246, 0.2);
+  background: #fff;
+  border-color: #718675;
+  box-shadow: 0 0 0 3px rgb(83 107 89 / 12%);
   outline: none;
 }
 
-/* Custom Range Sliders with Metallic Silver & Violet Thumb */
 input[type="range"].budget-slider {
-  -webkit-appearance: none;
-  appearance: none;
   width: 100%;
-  height: 6px;
-  border-radius: 9999px;
-  background: #1e263d;
-  outline: none;
+  height: 5px;
+  appearance: none;
+  border-radius: 999px;
+  background: #e5e9e4;
   cursor: pointer;
-  transition: background 0.2s;
 }
 
 input[type="range"].budget-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
   appearance: none;
-  width: 18px;
-  height: 18px;
+  border: 2px solid #fff;
   border-radius: 50%;
-  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #8b5cf6 100%);
-  border: 2px solid #8b5cf6;
-  box-shadow: 0 0 12px rgba(139, 92, 246, 0.9), 0 0 4px rgba(255, 255, 255, 0.8);
+  background: var(--violet-primary);
+  box-shadow: 0 0 0 1px var(--violet-primary);
   cursor: grab;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-input[type="range"].budget-slider:active::-webkit-slider-thumb {
-  cursor: grabbing;
-  transform: scale(1.3);
-  box-shadow: 0 0 20px rgba(139, 92, 246, 1);
 }
 
 input[type="range"].budget-slider::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
+  width: 13px;
+  height: 13px;
+  border: 2px solid #fff;
   border-radius: 50%;
-  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #8b5cf6 100%);
-  border: 2px solid #8b5cf6;
-  box-shadow: 0 0 12px rgba(139, 92, 246, 0.9);
+  background: var(--violet-primary);
+  box-shadow: 0 0 0 1px var(--violet-primary);
   cursor: grab;
 }
 
-/* Category Progress Bars */
 .progress-bar-fill {
-  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1), background 0.4s ease;
+  transition: width 0.35s ease, background-color 0.2s ease;
 }
 
 .progress-safe {
-  background: linear-gradient(90deg, #10b981 0%, #8b5cf6 100%);
-  box-shadow: 0 0 14px rgba(139, 92, 246, 0.45);
+  background: #62836a;
 }
 
 .progress-warn {
-  background: linear-gradient(90deg, #f59e0b 0%, #ec4899 100%);
-  box-shadow: 0 0 14px rgba(245, 158, 11, 0.45);
+  background: #ad8a4e;
 }
 
 .progress-danger {
-  background: linear-gradient(90deg, #f43f5e 0%, #7c3aed 100%);
-  box-shadow: 0 0 16px rgba(244, 63, 94, 0.55);
+  background: #b46e67;
 }
 
-/* Glow Badges */
+.badge-violet,
+.badge-silver,
+.badge-emerald,
+.badge-rose,
+.badge-amber {
+  border: 1px solid transparent;
+}
+
 .badge-violet {
-  background: linear-gradient(135deg, rgba(139, 92, 246, 0.22) 0%, rgba(124, 58, 237, 0.12) 100%);
-  color: #c4b5fd;
-  border: 1px solid rgba(167, 139, 250, 0.35);
+  color: #49634f;
+  background: #edf2ed;
+  border-color: #e0e9e0;
 }
 
 .badge-silver {
-  background: linear-gradient(135deg, rgba(226, 232, 240, 0.16) 0%, rgba(148, 163, 184, 0.1) 100%);
-  color: #f1f5f9;
-  border: 1px solid rgba(226, 232, 240, 0.25);
+  color: #58635b;
+  background: #f1f3f0;
+  border-color: #e5e8e4;
 }
 
 .badge-emerald {
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.18) 0%, rgba(139, 92, 246, 0.1) 100%);
-  color: #34d399;
-  border: 1px solid rgba(16, 185, 129, 0.32);
+  color: #41684a;
+  background: #edf4ee;
+  border-color: #dfeadf;
 }
 
 .badge-rose {
-  background: linear-gradient(135deg, rgba(244, 63, 94, 0.18) 0%, rgba(124, 58, 237, 0.1) 100%);
-  color: #fb7185;
-  border: 1px solid rgba(244, 63, 94, 0.32);
+  color: #96524d;
+  background: #f8eeec;
+  border-color: #f0dfdc;
 }
 
 .badge-amber {
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.18) 0%, rgba(167, 139, 250, 0.1) 100%);
-  color: #fbbf24;
-  border: 1px solid rgba(245, 158, 11, 0.32);
+  color: #80632f;
+  background: #f7f2e8;
+  border-color: #eee5d3;
 }
 
-/* Custom Scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(10, 13, 20, 0.85);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2a344e;
-  border-radius: 9999px;
+  border-radius: 999px;
+  background: #cbd2cb;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f4e72;
+  background: #aab5ab;
 }
 
-/* Ledger Row Animations */
 .ledger-row {
-  transition: all 0.25s ease-out;
+  transition: background-color 0.16s ease, opacity 0.2s ease;
 }
 
 .ledger-row:hover {
-  background-color: rgba(226, 232, 240, 0.04);
+  background: #f7f8f5;
 }
 
 .ledger-row-exit {
-  opacity: 0;
-  transform: translateX(40px) scale(0.96);
   max-height: 0;
-  padding-top: 0;
-  padding-bottom: 0;
-  margin-top: 0;
-  margin-bottom: 0;
+  margin-block: 0;
   overflow: hidden;
-  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  transition: all 0.25s ease;
 }
 
-/* Toast Notification */
 #toast-container {
   position: fixed;
-  bottom: 1.5rem;
   right: 1.5rem;
+  bottom: 1.5rem;
   z-index: 9999;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.65rem;
   pointer-events: none;
 }
 
 .toast-item {
-  pointer-events: auto;
+  display: flex;
   min-width: 280px;
   max-width: 380px;
-  background: #171d32;
-  border: 1px solid var(--silver-border);
-  border-radius: 0.85rem;
-  padding: 0.85rem 1.15rem;
-  box-shadow: 0 12px 30px -5px rgba(0, 0, 0, 0.75), 0 0 22px rgba(139, 92, 246, 0.3);
-  display: flex;
   align-items: center;
   gap: 0.75rem;
-  animation: toastEnter 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  transition: all 0.25s ease;
+  padding: 0.85rem 1.1rem;
+  border: 1px solid var(--silver-border);
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(28 38 30 / 12%);
+  pointer-events: auto;
+  animation: toastEnter 0.22s ease both;
 }
 
 .toast-item.exit {
-  animation: toastExit 0.25s ease forwards;
+  animation: toastExit 0.18s ease both;
 }
 
 @keyframes toastEnter {
-  0% {
-    opacity: 0;
-    transform: translateY(20px) scale(0.92);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes toastExit {
-  0% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(15px) scale(0.9);
-  }
+  to { opacity: 0; transform: translateY(6px); }
 }
 
-/* Financial Tips Carousel Transition */
 .tip-card-enter {
-  animation: tipEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: tipEnter 0.2s ease both;
 }
 
 @keyframes tipEnter {
-  0% {
-    opacity: 0;
-    transform: translateX(16px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  from { opacity: 0; transform: translateX(6px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
-/* Modal backdrop animation */
 .modal-backdrop {
-  background: rgba(8, 11, 18, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgb(26 33 27 / 38%);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
 }
 
-/* ==========================================================================
-   Visual Figures & Dynamic Micro-Animations
-   ========================================================================== */
-
-/* 1. Orbiting Rupee Emblem */
-@keyframes orbitSpin {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-.rupee-orbit {
-  animation: orbitSpin 12s linear infinite;
-}
-
-/* 2. Floating Glyph */
-@keyframes floatGlyph {
-  0%, 100% {
-    transform: translateY(0px) scale(1);
-  }
-  50% {
-    transform: translateY(-6px) scale(1.02);
-  }
-}
-
-.floating-figure {
-  animation: floatGlyph 4.5s ease-in-out infinite;
-}
-
-/* 3. Circular Health Gauge */
 .gauge-circle {
-  transition: stroke-dashoffset 1.2s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.6s ease;
-}
-
-/* 4. Silver Metallic Card Shimmer */
-@keyframes silverShimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-.shimmer-badge {
-  background: linear-gradient(90deg, rgba(226, 232, 240, 0.08) 0%, rgba(255, 255, 255, 0.22) 50%, rgba(226, 232, 240, 0.08) 100%);
-  background-size: 200% 100%;
-  animation: silverShimmer 6s infinite;
-}
-
-/* 5. Pulse Violet Ring */
-@keyframes pulseViolet {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.45);
-  }
-  50% {
-    box-shadow: 0 0 0 8px rgba(139, 92, 246, 0.0);
-  }
-}
-
-.pulse-ring-violet {
-  animation: pulseViolet 3s infinite;
-}
-
-/* 6. Form Error Shake Animation */
-@keyframes shakeError {
-  0%, 100% {
-    transform: translateX(0);
-  }
-  20%, 60% {
-    transform: translateX(-8px);
-  }
-  40%, 80% {
-    transform: translateX(8px);
-  }
+  transition: stroke-dashoffset 0.5s ease;
 }
 
 .shake-error {
-  animation: shakeError 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  animation: shakeError 0.32s ease both;
 }
 
-/* Login Card Overlay */
+@keyframes shakeError {
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+
 .login-backdrop {
-  background: radial-gradient(circle at 50% 20%, rgba(139, 92, 246, 0.16) 0%, transparent 60%),
-              radial-gradient(circle at 80% 80%, rgba(226, 232, 240, 0.06) 0%, transparent 50%),
-              #0a0d14;
+  background: #f3f2ed;
+}
+
+.primary-action {
+  color: #fff;
+  background: var(--violet-primary);
+  box-shadow: none;
+  transition: background-color 0.16s ease;
+}
+
+.primary-action:hover {
+  color: #fff;
+  background: var(--violet-vibrant);
+  box-shadow: none;
+}
+
+.brand-mark {
+  color: #fff;
+  background: var(--violet-primary);
+  box-shadow: none;
+}
+
+.user-avatar {
+  color: #fff;
+  background: #718675;
+  box-shadow: none;
+}
+
+.sidebar-promo {
+  border: 1px solid var(--silver-border);
+  border-radius: 0.75rem;
+  background: #f7f8f5;
+}
+
+/* Retune legacy utility colors and decorative effects for the light palette. */
+.text-silverMuted { color: var(--silver-muted) !important; }
+.text-silverPlatinum { color: var(--silver-platinum) !important; }
+.text-slate-100,
+.text-slate-200,
+.text-slate-300 { color: #4e5a51 !important; }
+.text-slate-400 { color: #6d776f !important; }
+.text-violet-300,
+.text-violet-400 { color: #536b59 !important; }
+.text-emerald-300,
+.text-emerald-400 { color: #4f7658 !important; }
+.text-rose-300,
+.text-rose-400 { color: #96524d !important; }
+.text-amber-300,
+.text-amber-400 { color: #80632f !important; }
+.text-white { color: var(--ink) !important; }
+.bento-card .text-white,
+.app-sidebar .text-white,
+main .text-white { color: var(--ink) !important; }
+.primary-action,
+.primary-action *,
+.brand-mark.text-white,
+.brand-mark .text-white,
+.user-avatar.text-white,
+button.bg-violet-600,
+.filter-pill.active { color: #fff !important; }
+.border-white\/5,
+.border-white\/10,
+.border-white\/\[0\.04\] { border-color: var(--silver-border) !important; }
+.animate-pulse,
+.floating-figure,
+.rupee-orbit,
+.shimmer-badge,
+.pulse-ring-violet { animation: none !important; }
+.bento-card [class*="blur-"] { display: none; }
+.bento-card [class*="shadow-violet"],
+.bento-card [class*="shadow-lg"] { box-shadow: none !important; }
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #718675;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

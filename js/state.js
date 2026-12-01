@@ -12,7 +12,7 @@ export const CATEGORIES = {
     name: 'Food & Dining',
     type: 'expense',
     icon: 'utensils',
-    color: '#a78bfa', // Violet light
+    color: '#708675',
     defaultBudget: 25000
   },
   transport: {
@@ -20,7 +20,7 @@ export const CATEGORIES = {
     name: 'Transport & Fuel',
     type: 'expense',
     icon: 'car',
-    color: '#cbd5e1', // Silver
+    color: '#7c8b87',
     defaultBudget: 12000
   },
   shopping: {
@@ -28,7 +28,7 @@ export const CATEGORIES = {
     name: 'Shopping & Lifestyle',
     type: 'expense',
     icon: 'shopping-bag',
-    color: '#ec4899', // Pink rose
+    color: '#ad877c',
     defaultBudget: 20000
   },
   bills: {
@@ -36,7 +36,7 @@ export const CATEGORIES = {
     name: 'Rent & Utilities',
     type: 'expense',
     icon: 'zap',
-    color: '#8b5cf6', // Deep Violet
+    color: '#87976a',
     defaultBudget: 45000
   },
   entertainment: {
@@ -44,7 +44,7 @@ export const CATEGORIES = {
     name: 'Entertainment & OTT',
     type: 'expense',
     icon: 'film',
-    color: '#94a3b8', // Silver metallic
+    color: '#a18f74',
     defaultBudget: 10000
   },
   health: {
@@ -52,7 +52,7 @@ export const CATEGORIES = {
     name: 'Health & Wellness',
     type: 'expense',
     icon: 'heart-pulse',
-    color: '#10b981', // Emerald
+    color: '#6f927a',
     defaultBudget: 8000
   },
 
@@ -62,7 +62,7 @@ export const CATEGORIES = {
     name: 'Primary Salary',
     type: 'income',
     icon: 'briefcase',
-    color: '#8b5cf6',
+    color: '#536f58',
     defaultBudget: 0
   },
   freelance: {
@@ -70,7 +70,7 @@ export const CATEGORIES = {
     name: 'Freelance & Retainer',
     type: 'income',
     icon: 'laptop',
-    color: '#cbd5e1',
+    color: '#788b9b',
     defaultBudget: 0
   },
   investments: {
@@ -78,7 +78,7 @@ export const CATEGORIES = {
     name: 'Mutual Funds & Equity',
     type: 'income',
     icon: 'trending-up',
-    color: '#a78bfa',
+    color: '#73896e',
     defaultBudget: 0
   },
   other_income: {
@@ -86,14 +86,14 @@ export const CATEGORIES = {
     name: 'Other Inflow',
     type: 'income',
     icon: 'plus-circle',
-    color: '#94a3b8',
+    color: '#8a9087',
     defaultBudget: 0
   }
 };
 
 const DEFAULT_DEMO_DATA = {
   selectedMonth: '2026-11',
-  startingNetWorth: 850000.00, // ₹8.5 Lakhs starting reserves
+  startingNetWorth: -263383.00, // Calibrates the default November demo balance to ₹2,00,000.
   dismissedTips: [],
   budgets: {
     '2026-11': {
@@ -382,6 +382,12 @@ class StateManager {
       if (stored) {
         const parsed = JSON.parse(stored);
         if (parsed.transactions && parsed.budgets) {
+          const isUntouchedDemo =
+            parsed.startingNetWorth === 850000 &&
+            JSON.stringify(parsed.transactions) === JSON.stringify(DEFAULT_DEMO_DATA.transactions);
+          if (isUntouchedDemo) {
+            parsed.startingNetWorth = DEFAULT_DEMO_DATA.startingNetWorth;
+          }
           return parsed;
         }
       }

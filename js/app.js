@@ -134,9 +134,7 @@ function formatDateDisplay(dateStr) {
   return dateStr;
 }
 
-/**
- * Update Hero KPI Summary Row & Visual Figures
- */
+/** Update the main dashboard summary cards. */
 function updateHeroKPIs() {
   const kpis = appState.getKPIs();
 
@@ -200,36 +198,6 @@ function updateHeroKPIs() {
     savingsTrendEl.className = `text-[11px] font-semibold px-2 py-0.5 rounded-full inline-flex items-center gap-1 ${badgeClass}`;
   }
 
-  // Update Visual Figures & Financial Health Gauge Banner
-  const healthCircle = document.getElementById('healthScoreCircle');
-  const healthValue = document.getElementById('healthScoreValue');
-  const healthTier = document.getElementById('healthScoreTier');
-  const heroSurplusCompact = document.getElementById('heroSurplusCompact');
-
-  if (healthCircle && healthValue) {
-    healthValue.textContent = kpis.healthScore;
-    const circumference = 238.76;
-    const offset = circumference - (kpis.healthScore / 100) * circumference;
-    healthCircle.style.strokeDashoffset = offset;
-
-    if (healthTier) {
-      if (kpis.healthScore >= 80) {
-        healthTier.textContent = 'Prime Standing (Top 5%)';
-        healthTier.className = 'text-[11px] font-bold text-violet-300 mt-0.5';
-      } else if (kpis.healthScore >= 60) {
-        healthTier.textContent = 'Disciplined Standing';
-        healthTier.className = 'text-[11px] font-bold text-emerald-400 mt-0.5';
-      } else {
-        healthTier.textContent = 'Attention Needed';
-        healthTier.className = 'text-[11px] font-bold text-amber-400 mt-0.5';
-      }
-    }
-  }
-
-  if (heroSurplusCompact) {
-    const yearly = kpis.netSavings * 12;
-    heroSurplusCompact.textContent = formatINR(yearly);
-  }
 }
 
 /**
@@ -716,7 +684,7 @@ function setupQuickAddBar() {
     descInput.focus();
 
     if (type === 'income' && amount >= 25000 && typeof confetti === 'function') {
-      confetti({ particleCount: 90, spread: 75, colors: ['#8b5cf6', '#cbd5e1', '#ffffff', '#10b981'], origin: { y: 0.6 } });
+      confetti({ particleCount: 45, spread: 55, colors: ['#536b59', '#cbd5e1', '#ffffff', '#6f927a'], origin: { y: 0.6 } });
     }
 
     window.showToast(
@@ -798,7 +766,7 @@ function setupLedgerControls() {
 
     categoryPillsContainer.innerHTML = `
       <button 
-        class="filter-pill active px-3 py-1 text-xs rounded-full bg-violet-600 text-white font-medium whitespace-nowrap transition-all shadow-sm shadow-violet-500/30"
+        class="filter-pill active px-3 py-1 text-xs rounded-full bg-violet-600 text-white font-medium whitespace-nowrap transition-all"
         data-category="all"
       >
         All Categories
@@ -809,10 +777,10 @@ function setupLedgerControls() {
     categoryPillsContainer.querySelectorAll('.filter-pill').forEach(pill => {
       pill.addEventListener('click', (e) => {
         categoryPillsContainer.querySelectorAll('.filter-pill').forEach(p => {
-          p.classList.remove('active', 'bg-violet-600', 'text-white', 'font-medium', 'shadow-sm', 'shadow-violet-500/30');
+          p.classList.remove('active', 'bg-violet-600', 'text-white', 'font-medium');
           p.classList.add('text-silverMuted', 'border-slate-700/80');
         });
-        pill.classList.add('active', 'bg-violet-600', 'text-white', 'font-medium', 'shadow-sm', 'shadow-violet-500/30');
+        pill.classList.add('active', 'bg-violet-600', 'text-white', 'font-medium');
         pill.classList.remove('text-silverMuted', 'border-slate-700/80');
 
         ledgerFilter.category = pill.getAttribute('data-category');
@@ -1094,7 +1062,7 @@ function setupAuthentication() {
         confetti({
           particleCount: 80,
           spread: 70,
-          colors: ['#8b5cf6', '#cbd5e1', '#ffffff', '#10b981'],
+          colors: ['#536b59', '#cbd5e1', '#ffffff', '#6f927a'],
           origin: { y: 0.5 }
         });
       }

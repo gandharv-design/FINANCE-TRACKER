@@ -59,7 +59,7 @@ function initDonutChart() {
   if (data.length === 0) {
     labels.push('No Expenses');
     data.push(1);
-    colors.push('#2a344e');
+    colors.push('#e1e5df');
   }
 
   donutChartInstance = new Chart(ctx, {
@@ -70,11 +70,11 @@ function initDonutChart() {
         {
           data,
           backgroundColor: colors,
-          borderColor: '#111522',
-          borderWidth: 3,
+          borderColor: '#ffffff',
+          borderWidth: 2,
           hoverBorderColor: '#ffffff',
           hoverBorderWidth: 2,
-          hoverOffset: 7
+          hoverOffset: 3
         }
       ]
     },
@@ -87,10 +87,10 @@ function initDonutChart() {
           display: false
         },
         tooltip: {
-          backgroundColor: 'rgba(17, 21, 34, 0.95)',
-          titleColor: '#f8fafc',
-          bodyColor: '#cbd5e1',
-          borderColor: 'rgba(226, 232, 240, 0.18)',
+          backgroundColor: '#ffffff',
+          titleColor: '#253027',
+          bodyColor: '#637067',
+          borderColor: '#e1e5df',
           borderWidth: 1,
           padding: 12,
           cornerRadius: 10,
@@ -177,15 +177,6 @@ function initTrendChart() {
 
   const { labels, incomeSeries, expenseSeries } = appState.getHistoricalMonthlyTotals(6);
 
-  // Gradient fills for lines (Violet for Income, Rose/Silver for Expenses)
-  const incomeGrad = ctx.createLinearGradient(0, 0, 0, 220);
-  incomeGrad.addColorStop(0, 'rgba(139, 92, 246, 0.4)');
-  incomeGrad.addColorStop(1, 'rgba(139, 92, 246, 0.0)');
-
-  const expenseGrad = ctx.createLinearGradient(0, 0, 0, 220);
-  expenseGrad.addColorStop(0, 'rgba(244, 63, 94, 0.32)');
-  expenseGrad.addColorStop(1, 'rgba(244, 63, 94, 0.0)');
-
   trendChartInstance = new Chart(ctx, {
     type: trendViewMode === 'bar' ? 'bar' : 'line',
     data: {
@@ -194,30 +185,30 @@ function initTrendChart() {
         {
           label: 'Inflow (Income)',
           data: incomeSeries,
-          borderColor: '#8b5cf6',
-          backgroundColor: trendViewMode === 'bar' ? 'rgba(139, 92, 246, 0.85)' : incomeGrad,
-          borderWidth: 2.5,
-          tension: 0.38,
-          fill: trendViewMode !== 'bar',
-          pointBackgroundColor: '#8b5cf6',
-          pointBorderColor: '#0a0d14',
+          borderColor: '#56745d',
+          backgroundColor: '#56745d',
+          borderWidth: 2,
+          tension: 0.25,
+          fill: false,
+          pointBackgroundColor: '#56745d',
+          pointBorderColor: '#ffffff',
           pointBorderWidth: 2,
-          pointRadius: 4,
+          pointRadius: 2,
           pointHoverRadius: 6,
           borderRadius: trendViewMode === 'bar' ? 4 : 0
         },
         {
           label: 'Outflow (Expenses)',
           data: expenseSeries,
-          borderColor: '#f43f5e',
-          backgroundColor: trendViewMode === 'bar' ? 'rgba(244, 63, 94, 0.85)' : expenseGrad,
-          borderWidth: 2.5,
-          tension: 0.38,
-          fill: trendViewMode !== 'bar',
-          pointBackgroundColor: '#f43f5e',
-          pointBorderColor: '#0a0d14',
+          borderColor: '#ad716a',
+          backgroundColor: '#ad716a',
+          borderWidth: 2,
+          tension: 0.25,
+          fill: false,
+          pointBackgroundColor: '#ad716a',
+          pointBorderColor: '#ffffff',
           pointBorderWidth: 2,
-          pointRadius: 4,
+          pointRadius: 2,
           pointHoverRadius: 6,
           borderRadius: trendViewMode === 'bar' ? 4 : 0
         }
@@ -239,7 +230,7 @@ function initTrendChart() {
             boxWidth: 10,
             boxHeight: 10,
             usePointStyle: true,
-            color: '#cbd5e1',
+            color: '#637067',
             font: {
               family: 'Inter',
               size: 11,
@@ -249,10 +240,10 @@ function initTrendChart() {
           }
         },
         tooltip: {
-          backgroundColor: 'rgba(17, 21, 34, 0.95)',
-          titleColor: '#f8fafc',
-          bodyColor: '#cbd5e1',
-          borderColor: 'rgba(226, 232, 240, 0.18)',
+          backgroundColor: '#ffffff',
+          titleColor: '#253027',
+          bodyColor: '#637067',
+          borderColor: '#e1e5df',
           borderWidth: 1,
           padding: 12,
           cornerRadius: 10,
@@ -277,11 +268,11 @@ function initTrendChart() {
       scales: {
         x: {
           grid: {
-            color: 'rgba(226, 232, 240, 0.05)',
+            color: 'rgba(53, 69, 57, 0.09)',
             tickLength: 6
           },
           ticks: {
-            color: '#94a3b8',
+            color: '#707b72',
             font: {
               family: 'Inter',
               size: 11
@@ -290,10 +281,10 @@ function initTrendChart() {
         },
         y: {
           grid: {
-            color: 'rgba(226, 232, 240, 0.05)'
+            color: 'rgba(53, 69, 57, 0.09)'
           },
           ticks: {
-            color: '#94a3b8',
+            color: '#707b72',
             font: {
               family: 'JetBrains Mono',
               size: 10
@@ -335,7 +326,7 @@ export function updateDonutChart() {
   if (data.length === 0) {
     labels.push('No Expenses');
     data.push(1);
-    colors.push('#2a344e');
+    colors.push('#e1e5df');
   }
 
   donutChartInstance.data.labels = labels;
@@ -352,27 +343,17 @@ export function updateTrendChart() {
   const { labels, incomeSeries, expenseSeries } = appState.getHistoricalMonthlyTotals(6);
   const canvas = document.getElementById('cashflowTrendChart');
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-
   trendChartInstance.config.type = trendViewMode === 'bar' ? 'bar' : 'line';
-
-  const incomeGrad = ctx.createLinearGradient(0, 0, 0, 220);
-  incomeGrad.addColorStop(0, 'rgba(139, 92, 246, 0.4)');
-  incomeGrad.addColorStop(1, 'rgba(139, 92, 246, 0.0)');
-
-  const expenseGrad = ctx.createLinearGradient(0, 0, 0, 220);
-  expenseGrad.addColorStop(0, 'rgba(244, 63, 94, 0.32)');
-  expenseGrad.addColorStop(1, 'rgba(244, 63, 94, 0.0)');
 
   trendChartInstance.data.labels = labels;
   trendChartInstance.data.datasets[0].data = incomeSeries;
-  trendChartInstance.data.datasets[0].backgroundColor = trendViewMode === 'bar' ? 'rgba(139, 92, 246, 0.85)' : incomeGrad;
-  trendChartInstance.data.datasets[0].fill = trendViewMode !== 'bar';
+  trendChartInstance.data.datasets[0].backgroundColor = '#56745d';
+  trendChartInstance.data.datasets[0].fill = false;
   trendChartInstance.data.datasets[0].borderRadius = trendViewMode === 'bar' ? 4 : 0;
 
   trendChartInstance.data.datasets[1].data = expenseSeries;
-  trendChartInstance.data.datasets[1].backgroundColor = trendViewMode === 'bar' ? 'rgba(244, 63, 94, 0.85)' : expenseGrad;
-  trendChartInstance.data.datasets[1].fill = trendViewMode !== 'bar';
+  trendChartInstance.data.datasets[1].backgroundColor = '#ad716a';
+  trendChartInstance.data.datasets[1].fill = false;
   trendChartInstance.data.datasets[1].borderRadius = trendViewMode === 'bar' ? 4 : 0;
 
   trendChartInstance.update();

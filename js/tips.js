@@ -184,7 +184,7 @@ export function renderTipsDeck() {
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
           Dismiss
         </button>
-        <button id="actionTipBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 text-white shadow-sm hover:shadow-violet-500/30 transition-all flex items-center gap-1.5">
+        <button id="actionTipBtn" class="primary-action text-xs font-semibold px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5">
           <span>${tip.actionLabel}</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
         </button>
@@ -193,7 +193,7 @@ export function renderTipsDeck() {
       <!-- Progress indicator dots -->
       <div class="flex items-center justify-center gap-1.5 mt-3 pt-1">
         ${tips.map((_, i) => `
-          <button class="tip-dot w-2 h-1.5 rounded-full transition-all ${i === currentTipIndex ? 'w-5 bg-violet-500 shadow-sm shadow-violet-500/50' : 'bg-slate-700 hover:bg-slate-500'}" data-index="${i}"></button>
+          <button class="tip-dot w-2 h-1.5 rounded-full transition-all ${i === currentTipIndex ? 'w-5 bg-violet-600' : 'bg-slate-700 hover:bg-slate-500'}" data-index="${i}" aria-label="Show tip ${i + 1}"></button>
         `).join('')}
       </div>
     </div>
@@ -281,7 +281,7 @@ function handleTipAction(tip) {
       confetti({
         particleCount: 90,
         spread: 75,
-        colors: ['#8b5cf6', '#cbd5e1', '#ffffff', '#10b981'],
+        colors: ['#536b59', '#cbd5e1', '#ffffff', '#6f927a'],
         origin: { y: 0.6 }
       });
     }

@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VAULT PRO</title>
   <meta name="description"
-    content="Executive Bento-Grid Command Center for personal finance tracking, interactive budget planning, and spending analytics in Indian Rupee (INR / ₹).">
+    content="A simple personal finance dashboard for tracking income, spending, budgets and transactions in Indian Rupees.">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -16,17 +16,43 @@
       theme: {
         extend: {
           colors: {
-            deepCharcoal: '#0A0D14',
-            surfaceCharcoal: '#111522',
-            charcoalLight: '#161C2E',
-            silverPlatinum: '#E2E8F0',
-            silverMid: '#CBD5E1',
-            silverMuted: '#94A3B8',
-            violetPrimary: '#8B5CF6',
-            violetLight: '#A78BFA',
-            emeraldAccent: '#10B981',
-            roseAccent: '#F43F5E',
-            amberAccent: '#F59E0B',
+            deepCharcoal: '#F5F4F0',
+            surfaceCharcoal: '#FFFFFF',
+            charcoalLight: '#F1F2ED',
+            silverPlatinum: '#465149',
+            silverMid: '#59645C',
+            silverMuted: '#6D776F',
+            silverBorder: '#E1E5DF',
+            violetPrimary: '#536B59',
+            violetLight: '#708675',
+            emeraldAccent: '#4F7658',
+            roseAccent: '#A65F58',
+            amberAccent: '#927137',
+            slate: {
+              50: '#FAFBF8', 100: '#F4F6F1', 200: '#E7EBE5', 300: '#D0D8D0',
+              400: '#8C988E', 500: '#6C796E', 600: '#536158', 700: '#E3E7E1',
+              800: '#F5F6F2', 900: '#FFFFFF', 950: '#F9FAF7'
+            },
+            violet: {
+              50: '#F3F6F2', 100: '#E8EEE8', 200: '#D4E0D5', 300: '#B6C9B8',
+              400: '#879B8B', 500: '#708675', 600: '#536B59', 700: '#435A49',
+              800: '#34473A', 900: '#28372D', 950: '#1D2A21'
+            },
+            emerald: {
+              50: '#EFF5F0', 100: '#E4EEE6', 200: '#D0E0D4', 300: '#A9C8B0',
+              400: '#5F8968', 500: '#4F7859', 600: '#416649', 700: '#34533C',
+              800: '#273F30', 900: '#1C2F23'
+            },
+            rose: {
+              50: '#F9EFED', 100: '#F2E2DE', 200: '#E9C9C3', 300: '#D7A39A',
+              400: '#B7766D', 500: '#A65F57', 600: '#8E4E48', 700: '#733F3B',
+              800: '#5A3230', 900: '#432725'
+            },
+            amber: {
+              50: '#F7F2E9', 100: '#F0E6D4', 200: '#E3D1AB', 300: '#C9AE73',
+              400: '#A48349', 500: '#927238', 600: '#785B2D', 700: '#604824',
+              800: '#49371E', 900: '#362817'
+            },
           },
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
@@ -54,27 +80,19 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 
-<body class="bg-deepCharcoal text-slate-100 antialiased selection:bg-violet-600 selection:text-white min-h-screen">
+<body class="bg-deepCharcoal text-silverPlatinum antialiased min-h-screen">
 
   <!-- =====================================================================
        EXECUTIVE LOGIN SCREEN (AUTHENTICATION VIEW)
        ===================================================================== -->
   <div id="loginScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 login-backdrop">
     <div
-      class="bento-card max-w-md w-full p-7 sm:p-8 relative border border-violet-500/40 shadow-2xl shadow-violet-950/50"
+      class="bento-card max-w-md w-full p-7 sm:p-8 relative"
       id="loginCard">
-      <!-- Luminous ambient top glow -->
-      <div class="absolute -top-16 -right-16 w-48 h-48 bg-violet-600/15 rounded-full blur-3xl pointer-events-none">
-      </div>
-      <div class="absolute -bottom-16 -left-16 w-48 h-48 bg-slate-400/5 rounded-full blur-2xl pointer-events-none">
-      </div>
-
       <!-- Header & Branding -->
       <div class="text-center space-y-3 mb-6 relative z-10">
-        <div class="relative w-14 h-14 mx-auto flex items-center justify-center">
-          <div class="absolute inset-0 rounded-full border-2 border-dashed border-violet-400/40 rupee-orbit"></div>
-          <div
-            class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-violet-600 via-purple-600 to-slate-200 flex items-center justify-center text-white text-lg font-bold shadow-lg shadow-violet-500/40 floating-figure ring-1 ring-white/30">
+        <div class="w-11 h-11 mx-auto flex items-center justify-center">
+          <div class="brand-mark w-11 h-11 rounded-xl flex items-center justify-center text-lg font-bold">
             ₹
           </div>
         </div>
@@ -87,7 +105,7 @@
               class="px-2 py-0.5 rounded text-[10px] font-bold bg-violet-500/20 text-violet-300 border border-violet-500/30 uppercase tracking-wide">INR
               DESK</span>
           </div>
-          <p class="text-xs text-silverMuted mt-1">Authenticate to unlock your Indian Rupee wealth telemetry</p>
+          <p class="text-xs text-silverMuted mt-1">A clear view of your income, spending and savings</p>
         </div>
       </div>
 
@@ -106,7 +124,7 @@
         <!-- Account / Email Input -->
         <div>
           <label class="block text-xs font-semibold text-silverPlatinum mb-1.5 flex items-center justify-between">
-            <span>Executive Account</span>
+            <span>Email</span>
             <span class="text-[10px] text-silverMuted font-mono">en-IN Desk</span>
           </label>
           <div class="relative">
@@ -170,12 +188,12 @@
 
         <!-- Submit Button -->
         <button type="submit" id="loginSubmitBtn"
-          class="w-full mt-2 py-3 px-4 rounded-xl text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-violet-600 via-purple-600 to-slate-200 hover:from-violet-500 hover:to-slate-100 text-white shadow-lg shadow-violet-600/30 hover:shadow-violet-500/45 transition-all flex items-center justify-center gap-2 active:scale-98">
+          class="primary-action w-full mt-2 py-3 px-4 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-2">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
               d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
           </svg>
-          <span id="loginBtnText">Unlock Command Center</span>
+          <span id="loginBtnText">Sign in</span>
         </button>
       </form>
 
@@ -214,17 +232,16 @@
         <div class="flex items-center justify-between px-2 pt-2">
           <div class="flex items-center gap-3">
             <div
-              class="w-10 h-10 rounded-xl bg-gradient-to-tr from-violet-600 via-purple-500 to-slate-200 flex items-center justify-center shadow-lg shadow-violet-500/30 ring-1 ring-white/25 relative overflow-hidden">
+              class="brand-mark w-10 h-10 rounded-xl flex items-center justify-center relative overflow-hidden">
               <span class="text-white font-extrabold text-base tracking-tighter">₹</span>
-              <div class="absolute inset-0 bg-white/10 opacity-0 hover:opacity-100 transition-opacity"></div>
             </div>
             <div>
               <div class="flex items-center gap-1.5">
                 <span class="text-base font-extrabold tracking-tight text-white">VAULT</span>
                 <span
-                  class="px-1.5 py-0.2 rounded text-[9px] font-bold tracking-wider bg-gradient-to-r from-violet-500 to-slate-300 text-white uppercase shadow-sm">INR</span>
+                  class="px-1.5 py-0.2 rounded text-[9px] font-bold tracking-wider badge-violet uppercase">INR</span>
               </div>
-              <p class="text-[10px] text-silverMuted font-medium">Wealth Architecture</p>
+              <p class="text-[10px] text-silverMuted font-medium">Personal finance</p>
             </div>
           </div>
 
@@ -240,7 +257,7 @@
         <nav class="space-y-1.5">
           <div
             class="px-2 pb-1 text-[10px] font-semibold tracking-wider uppercase text-silverMuted flex items-center justify-between">
-            <span>Command Center</span>
+            <span>Workspace</span>
             <span class="text-[9px] font-mono text-violet-400">₹ LIVE</span>
           </div>
 
@@ -250,7 +267,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
             </svg>
-            <span>Home Dashboard</span>
+            <span>Overview</span>
           </a>
 
           <!-- Budgets Tab -->
@@ -259,7 +276,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-            <span>Budget Limits (₹)</span>
+            <span>Budgets</span>
           </a>
 
           <!-- Analytics Tab -->
@@ -268,7 +285,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
             </svg>
-            <span>Analytics & Trends</span>
+            <span>Analytics</span>
           </a>
 
           <!-- Ledger Tab -->
@@ -286,25 +303,22 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                 d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
             </svg>
-            <span>Smart AI Insights</span>
+            <span>Insights</span>
           </a>
         </nav>
 
         <!-- Quick Action Card in Sidebar -->
         <div class="px-2 pt-2">
           <div
-            class="p-3.5 rounded-xl bg-gradient-to-br from-violet-950/60 via-surfaceCharcoal to-charcoalLight/90 border border-violet-500/25 relative overflow-hidden">
-            <div
-              class="absolute -right-4 -bottom-4 w-16 h-16 bg-violet-500/15 rounded-full blur-xl pointer-events-none">
-            </div>
+            class="sidebar-promo p-3.5">
             <div class="flex items-center gap-1.5 text-[10px] font-semibold text-violet-300 uppercase tracking-wider">
               <span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span>
-              Rupee Liquidity
+              Quick entry
             </div>
-            <p class="text-xs text-silverPlatinum mt-1 leading-snug">Instant INR inflow/outflow reconciliation.</p>
+            <p class="text-xs text-silverPlatinum mt-1 leading-snug">Add income or spending in a few seconds.</p>
             <a href="#section-quickadd"
               class="mt-2.5 inline-flex items-center gap-1.5 text-[11px] font-semibold text-violet-400 hover:text-violet-300 transition-colors">
-              <span>Add Rupee Entry</span>
+              <span>Add transaction</span>
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
@@ -318,8 +332,8 @@
       <div class="pt-4 border-t border-white/5 space-y-3">
         <div class="flex items-center justify-between px-2">
           <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span class="text-[11px] font-medium text-silverMuted">INR Cloud Engine</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span class="text-[11px] font-medium text-silverMuted">Browser storage</span>
           </div>
           <span class="text-[10px] font-mono-nums text-violet-400">Active</span>
         </div>
@@ -327,13 +341,13 @@
         <!-- User Profile Badge & Lock Button -->
         <div class="flex items-center gap-2">
           <div
-            class="flex items-center gap-3 p-2 rounded-xl bg-white/[0.03] border border-white/5 hover:bg-white/[0.06] transition-colors flex-1 min-w-0">
+            class="flex items-center gap-3 p-2 rounded-xl bg-slate-100 border border-silver-border flex-1 min-w-0">
             <div
-              class="w-8 h-8 rounded-full bg-gradient-to-tr from-violet-600 via-purple-600 to-slate-200 flex items-center justify-center font-bold text-xs text-white shadow-sm ring-1 ring-white/20">
+              class="user-avatar w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs text-white">
               VT
             </div>
             <div class="min-w-0 flex-1">
-              <p class="text-xs font-semibold text-white truncate" id="sidebarUserName">Executive Vault</p>
+              <p class="text-xs font-semibold text-white truncate" id="sidebarUserName">Personal account</p>
               <p class="text-[10px] text-silverMuted truncate" id="sidebarUserEmail">personal@vault.finance</p>
             </div>
           </div>
@@ -370,14 +384,13 @@
 
           <div>
             <div class="flex items-center gap-2">
-              <h2 class="text-sm font-extrabold text-white tracking-tight">Executive Financial Desk</h2>
+              <h2 class="text-sm font-bold text-white tracking-tight">Finance overview</h2>
               <span
                 class="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-violet-500/15 text-violet-300 border border-violet-500/30">
                 <span class="w-1.5 h-1.5 rounded-full bg-violet-400 mr-1 animate-pulse"></span> INR ₹ Format
               </span>
             </div>
-            <p class="text-[11px] text-silverMuted hidden sm:block">Real-time Rupee liquidity, budget pacing & wealth
-              telemetry</p>
+            <p class="text-[11px] text-silverMuted hidden sm:block">Income, spending and budget progress for the selected month</p>
           </div>
         </div>
 
@@ -431,92 +444,6 @@
       <!-- Scrollable Workspace Body -->
       <div class="p-4 sm:p-8 space-y-8 max-w-7xl w-full mx-auto">
 
-        <!-- =====================================================================
-           VISUAL FIGURES & FINANCIAL HEALTH GAUGE BANNER (NEW INTERACTIVE FIGURES)
-           ===================================================================== -->
-        <section
-          class="bento-card p-5 bg-gradient-to-r from-surfaceCharcoal via-charcoalLight to-violet-950/40 border border-violet-500/30 relative overflow-hidden">
-          <!-- Ambient shimmer particles -->
-          <div class="absolute -right-16 -top-16 w-56 h-56 bg-violet-600/10 rounded-full blur-3xl pointer-events-none">
-          </div>
-          <div class="absolute left-1/3 -bottom-16 w-48 h-48 bg-slate-400/5 rounded-full blur-2xl pointer-events-none">
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center relative z-10">
-
-            <!-- Figure 1: 3D Orbiting Rupee Graphic & Title -->
-            <div class="md:col-span-5 flex items-center gap-4">
-              <div class="relative w-16 h-16 flex-shrink-0 flex items-center justify-center">
-                <!-- Orbit Ring -->
-                <div class="absolute inset-0 rounded-full border-2 border-dashed border-violet-400/40 rupee-orbit">
-                </div>
-                <!-- Center Rupee Orb -->
-                <div
-                  class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-violet-600 via-purple-600 to-slate-200 flex items-center justify-center text-white text-xl font-bold shadow-lg shadow-violet-500/40 floating-figure ring-1 ring-white/30">
-                  ₹
-                </div>
-              </div>
-              <div>
-                <div class="flex items-center gap-2">
-                  <h3 class="text-base font-extrabold text-white tracking-tight text-metallic-silver">Indian Rupee
-                    Treasury Desk</h3>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide uppercase badge-violet">INR
-                    Master</span>
-                </div>
-                <p class="text-xs text-silverMuted mt-1 leading-relaxed">
-                  Autonomous spending velocity analyzer calibrated for Indian household & executive cash flows.
-                </p>
-              </div>
-            </div>
-
-            <!-- Figure 2: Interactive SVG Circular Health Gauge -->
-            <div
-              class="md:col-span-4 flex items-center justify-center sm:justify-start gap-4 border-y md:border-y-0 md:border-x border-white/5 py-3 md:py-0 md:px-6">
-              <div class="relative w-16 h-16 flex items-center justify-center flex-shrink-0">
-                <svg class="w-16 h-16 transform -rotate-90" viewBox="0 0 90 90">
-                  <!-- Background track -->
-                  <circle cx="45" cy="45" r="38" stroke="rgba(255,255,255,0.08)" stroke-width="7" fill="transparent" />
-                  <!-- Animated Progress Circle -->
-                  <circle id="healthScoreCircle" cx="45" cy="45" r="38" stroke="url(#violetGradient)" stroke-width="7"
-                    stroke-linecap="round" fill="transparent" stroke-dasharray="238.76" stroke-dashoffset="35.8"
-                    class="gauge-circle" />
-                  <!-- Gradient def -->
-                  <defs>
-                    <linearGradient id="violetGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#a78bfa" />
-                      <stop offset="100%" stop-color="#8b5cf6" />
-                    </linearGradient>
-                  </defs>
-                </svg>
-                <div class="absolute inset-0 flex flex-col items-center justify-center">
-                  <span id="healthScoreValue" class="text-sm font-extrabold font-mono-nums text-white">88</span>
-                </div>
-              </div>
-              <div>
-                <p class="text-xs font-semibold text-white">Financial Health Index</p>
-                <p id="healthScoreTier" class="text-[11px] font-bold text-violet-300 mt-0.5">Prime Standing (Top 5%)</p>
-                <p class="text-[10px] text-silverMuted">Savings discipline & budget cushion</p>
-              </div>
-            </div>
-
-            <!-- Figure 3: Annualized Wealth Accumulation Readout -->
-            <div class="md:col-span-3 flex flex-col justify-center">
-              <span class="text-[10px] uppercase font-semibold text-silverMuted tracking-wider">Annualized Liquid
-                Surplus</span>
-              <p id="heroSurplusCompact"
-                class="text-xl sm:text-2xl font-extrabold font-mono-nums text-white mt-0.5 text-luminous-violet">₹0.00
-              </p>
-              <span class="text-[10px] text-emerald-400 mt-1 flex items-center gap-1 font-medium">
-                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
-                </svg>
-                On track for high wealth accumulation
-              </span>
-            </div>
-
-          </div>
-        </section>
-
         <!-- ==========================================
            SECTION 1: HOME & HERO KPI ROW
            ========================================== -->
@@ -525,11 +452,10 @@
           <div class="flex items-center justify-between">
             <div>
               <h3 class="text-xs font-bold uppercase tracking-wider text-silverMuted flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-violet-500 shadow-sm shadow-violet-500"></span>
-                Core Liquidity & Performance Metrics (INR ₹)
+                <span class="w-2 h-2 rounded-full bg-violet-500"></span>
+                Overview
               </h3>
             </div>
-            <span class="text-[11px] font-mono-nums text-silverMuted">En-IN Tabular Format</span>
           </div>
 
           <!-- 4 Hero Bento KPI Cards -->
@@ -636,14 +562,13 @@
            ========================================== -->
         <section id="section-quickadd" class="bento-card p-4 sm:p-5 relative scroll-mt-20">
           <div class="flex items-center justify-between mb-3">
-            <h3 class="text-xs font-bold text-silverPlatinum uppercase tracking-wider flex items-center gap-2">
+          <h3 class="text-xs font-bold text-silverPlatinum uppercase tracking-wider flex items-center gap-2">
               <svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
               </svg>
-              Quick Add Rupee Transaction
+              Add transaction
             </h3>
-            <span class="text-[11px] text-silverMuted font-mono-nums hidden sm:inline">Instant reactive
-              re-calculation</span>
+            <span class="text-[11px] text-silverMuted font-mono-nums hidden sm:inline">Changes save automatically</span>
           </div>
 
           <form id="quickAddForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
@@ -699,7 +624,7 @@
             <!-- Add Button -->
             <div class="lg:col-span-2 xl:col-span-2">
               <button type="submit"
-                class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold bg-gradient-to-r from-violet-600 via-purple-600 to-slate-200 hover:from-violet-500 hover:to-slate-100 text-white shadow-lg shadow-violet-600/30 hover:shadow-violet-500/40 transition-all flex items-center justify-center gap-2 active:scale-98">
+                class="primary-action w-full py-2.5 px-4 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-2">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
                     d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
@@ -726,10 +651,9 @@
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
-                    Monthly Category Budget Allocations (₹)
+                    Monthly category budgets
                   </h3>
-                  <p class="text-xs text-silverMuted mt-0.5">Drag range sliders to calibrate category monthly caps in
-                    Indian Rupees</p>
+                  <p class="text-xs text-silverMuted mt-0.5">Set a monthly limit for each category.</p>
                 </div>
                 <div class="flex items-center gap-2 text-xs">
                   <span class="inline-flex items-center gap-1 text-[11px] text-silverMuted">
@@ -765,7 +689,7 @@
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
                     </svg>
-                    Spending Breakdown (₹)
+                    Spending by category
                   </h3>
                   <span class="text-[11px] font-mono-nums text-silverMuted">Monthly Share</span>
                 </div>
@@ -800,7 +724,7 @@
                   <div class="flex items-center bg-slate-900 p-0.5 rounded-lg border border-silver-border">
                     <button id="chartViewLineBtn"
                       class="px-2 py-0.5 rounded text-[11px] font-medium bg-violet-600 text-white transition-colors"
-                      title="Line area view">Line</button>
+                      title="Line view">Line</button>
                     <button id="chartViewBarBtn"
                       class="px-2 py-0.5 rounded text-[11px] font-medium text-silverMuted hover:text-white transition-colors"
                       title="Grouped bar view">Bar</button>
@@ -816,11 +740,7 @@
 
             <!-- Section: Smart AI Financial Tips Deck -->
             <section id="section-insights"
-              class="bento-card p-5 border-violet-500/30 bg-gradient-to-b from-charcoalLight/90 to-surfaceCharcoal relative overflow-hidden scroll-mt-20">
-              <div
-                class="absolute -top-12 -right-12 w-32 h-32 bg-violet-500/10 rounded-full blur-2xl pointer-events-none">
-              </div>
-
+              class="bento-card p-5 scroll-mt-20">
               <div class="flex items-center justify-between mb-3">
                 <h3 class="text-xs font-bold text-violet-300 uppercase tracking-wider flex items-center gap-2">
                   <svg class="w-4 h-4 text-violet-400 animate-pulse" fill="none" stroke="currentColor"
@@ -828,11 +748,9 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                       d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                   </svg>
-                  Smart Financial Intelligence
+                  Financial insights
                 </h3>
-                <span
-                  class="text-[10px] uppercase font-mono tracking-wider px-2 py-0.5 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/30">AI
-                  Insights</span>
+                <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full badge-violet">Monthly tips</span>
               </div>
 
               <!-- Dynamic Tips Carousel Container -->
@@ -857,13 +775,13 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                       d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                   </svg>
-                  Transaction Ledger & Records (INR ₹)
+                  Transactions
                 </h3>
                 <span id="ledgerCountBadge"
                   class="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-silverPlatinum font-mono-nums">0
                   records</span>
               </div>
-              <p class="text-xs text-silverMuted mt-0.5">Filter, search, edit, or remove recorded cash transactions</p>
+              <p class="text-xs text-silverMuted mt-0.5">Search, filter, edit or remove entries.</p>
             </div>
 
             <!-- Search Bar & Filters -->
@@ -927,9 +845,9 @@
           class="pt-4 pb-10 text-center text-xs text-silverMuted flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-silver-border">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-violet-500"></span>
-            <span>VAULT PRO Command Center &bull; Indian Rupee Architecture &copy; 2026</span>
+            <span>VAULT Personal Finance &copy; 2026</span>
           </div>
-          <p class="font-mono-nums text-[11px] text-silverMuted">En-IN Currency Format &bull; LocalStorage Synced</p>
+          <p class="font-mono-nums text-[11px] text-silverMuted">INR &bull; Saved in this browser</p>
         </footer>
 
       </div>
@@ -949,7 +867,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
           </svg>
-          Edit Rupee Transaction
+          Edit transaction
         </h3>
         <button id="closeEditModalBtn" class="text-silverMuted hover:text-white p-1">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -999,7 +917,7 @@
             Cancel
           </button>
           <button type="submit"
-            class="px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 text-white transition-colors">
+            class="primary-action px-4 py-2 rounded-xl text-xs font-semibold transition-colors">
             Save Changes
           </button>
         </div>
